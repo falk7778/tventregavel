@@ -1,0 +1,9 @@
+{
+  "name": "TV Display Pro — App de Bancada",
+  "short_name": "TV Display Pro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "description": "Aplicativo prático de diagnóstico visual de Smart TVs + Calculadora de Lucros + Guia de Componentes e Modo Serviço."
+}

@@ -2,458 +2,565 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TV Display Pro — Painel Completo do Técnico + Bônus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>TV Display Pro — Aplicativo de Bancada</title>
+  <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- APP HEADER -->
-  <header class="app-header">
-    <div class="container">
-      <div class="app-header-top">
-        <div class="brand-wrap">
-          <div class="brand-logo" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
-          </div>
-          <div>
-            <div class="brand-title">TV DISPLAY PRO</div>
-            <div class="brand-sub">Guia Visual de Bancada • 150+ Sintomas &amp; Bônus</div>
-          </div>
+  <div class="app-shell">
+    <!-- SIDEBAR NAVEGAÇÃO DESKTOP (ESTILO APP) -->
+    <aside class="app-sidebar" aria-label="Menu do aplicativo">
+      <div class="sidebar-brand">
+        <div class="app-icon-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
         </div>
-        <div class="header-actions">
-          <span class="access-badge" id="planStatusBadge">✓ Plano Completo Liberado</span>
-          <a href="../index.html" class="back-btn">← Página da Oferta</a>
+        <div>
+          <div class="sidebar-brand-title">TV DISPLAY PRO</div>
+          <div class="sidebar-brand-sub">App Técnico v2.4</div>
         </div>
       </div>
 
-      <nav class="app-tabs-nav" role="tablist" aria-label="Navegação do entregável">
-        <button type="button" class="app-tab-btn active" data-tab="diagnostico" role="tab" aria-selected="true">
-          <span>📺</span> Diagnóstico Visual (150+ Sintomas)
+      <nav class="sidebar-nav" role="tablist">
+        <button type="button" class="nav-item-btn active" data-tab="inicio">
+          <span>🏠</span><span>Início / Triagem</span>
         </button>
-        <button type="button" class="app-tab-btn" data-tab="bonus-1" role="tab" aria-selected="false">
-          <span class="tab-bonus-pill">BÔNUS 1</span> Calculadora de Lucros
+        <button type="button" class="nav-item-btn" data-tab="diagnostico">
+          <span>📺</span><span>Diagnóstico Visual</span>
+          <span class="nav-pill-count">150+</span>
         </button>
-        <button type="button" class="app-tab-btn" data-tab="bonus-2" role="tab" aria-selected="false">
-          <span class="tab-bonus-pill">BÔNUS 2</span> Guia de Componentes &amp; Siglas
+        <button type="button" class="nav-item-btn" data-tab="favoritos">
+          <span>⭐</span><span>Salvos na Bancada</span>
+          <span class="nav-pill-count" id="sidebarFavCount">0</span>
         </button>
-        <button type="button" class="app-tab-btn" data-tab="bonus-3" role="tab" aria-selected="false">
-          <span class="tab-bonus-pill">BÔNUS 3</span> Fornecedores &amp; LEDs
+        <button type="button" class="nav-item-btn" data-tab="bonus-1">
+          <span>💰</span><span>Calculadora</span>
+          <span class="nav-pill-tag">BÔNUS 1</span>
         </button>
-        <button type="button" class="app-tab-btn" data-tab="servico" role="tab" aria-selected="false">
-          <span>🔑</span> Modo Serviço &amp; Códigos LED
+        <button type="button" class="nav-item-btn" data-tab="bonus-2">
+          <span>🧩</span><span>Placas &amp; Siglas</span>
+          <span class="nav-pill-tag">BÔNUS 2</span>
+        </button>
+        <button type="button" class="nav-item-btn" data-tab="bonus-3">
+          <span>📦</span><span>Fornecedores &amp; LED</span>
+          <span class="nav-pill-tag">BÔNUS 3</span>
+        </button>
+        <button type="button" class="nav-item-btn" data-tab="servico">
+          <span>🔑</span><span>Modo Serviço</span>
         </button>
       </nav>
-    </div>
-  </header>
 
-  <main class="app-main">
-    <div class="container">
-      <!-- ====================================================
-           TAB 1: DIAGNÓSTICO VISUAL DE DEFEITOS (30 GRUPOS)
-           ==================================================== -->
-      <section class="tab-panel active" id="panel-diagnostico" role="tabpanel">
-        <div class="panel-hero-card">
-          <div>
-            <h1>Diagnóstico Visual de Defeitos de Smart TVs</h1>
-            <p>
-              Compare o sintoma visual na tela do cliente com os cartões abaixo, filtre por marca ou categoria e clique para abrir causas prováveis, tensões de referência e passo a passo de bancada.
-            </p>
+      <div class="sidebar-footer">
+        <div class="sidebar-status" id="planStatusBadge">✓ Plano Completo Ativo</div>
+        <a href="../index.html" class="sidebar-back-link">← Voltar à página da oferta</a>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DO APLICATIVO -->
+    <div class="app-workspace">
+      <!-- TOP APP BAR -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div class="app-icon-badge mobile-logo" style="width:36px;height:36px;border-radius:10px;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect width="20" height="15" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
           </div>
-          <div class="stats-chip-row">
-            <span class="stat-chip">30 Fichas Visuais</span>
-            <span class="stat-chip">150+ Variações de Modelos</span>
+          <div class="topbar-title-group">
+            <h2 id="topbarTitle">Painel da Bancada</h2>
+            <span id="topbarSubtitle">Acesso rápido a diagnósticos, tensões e bônus</span>
           </div>
         </div>
+        <div class="topbar-actions">
+          <button type="button" class="topbar-pill-btn" data-jump-tab="favoritos">
+            ⭐ Salvos (<span id="topbarFavCount">0</span>)
+          </button>
+          <button type="button" class="topbar-pill-btn" id="btnAppGuide">
+            📲 Usar no Celular
+          </button>
+        </div>
+      </header>
 
-        <div class="controls-bar">
-          <div class="search-row">
-            <div class="search-input-wrap">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input
-                type="text"
-                id="faultSearchInput"
-                class="search-input"
-                placeholder="Buscar por sintoma, código, placa ou marca... (ex: CKV, VGH, tela preta, Samsung, TCL)"
-              />
+      <main class="app-content">
+        <!-- ================================================
+             SCREEN 0: INÍCIO / TRIAGEM RÁPIDA DE BANCADA
+             ================================================ -->
+        <section class="app-screen active" id="panel-inicio">
+          <div class="app-welcome-banner">
+            <div>
+              <h1>TV Display Pro — Modo Bancada</h1>
+              <p>
+                Chegou uma Smart TV com defeito? Digite o sintoma abaixo ou toque no problema visual para ir direto às causas, medições e passo a passo.
+              </p>
             </div>
-            <select id="faultBrandFilter" class="brand-select" aria-label="Filtrar por marca">
-              <option value="todas">Todas as Marcas</option>
-              <option value="samsung">Samsung</option>
-              <option value="lg">LG</option>
-              <option value="tcl">TCL / Semp</option>
-              <option value="philco">Philco / AOC</option>
-              <option value="sony">Sony / Philips</option>
-            </select>
-            <span class="results-count-label" id="resultsCountLabel"></span>
+            <button type="button" class="topbar-pill-btn" style="background:#ffffff;color:#1d4ed8;padding:10px 16px;" data-jump-tab="diagnostico">
+              Abrir Catálogo Completo →
+            </button>
           </div>
 
-          <div class="filter-pills" id="faultCategoryPills">
-            <button type="button" class="filter-pill active" data-cat="todos">Todos os Sintomas</button>
-            <button type="button" class="filter-pill" data-cat="backlight">Tela Preta &amp; Backlight</button>
-            <button type="button" class="filter-pill" data-cat="linhas">Linhas &amp; Faixas</button>
-            <button type="button" class="filter-pill" data-cat="imagem">Imagem Duplicada / Tremendo</button>
-            <button type="button" class="filter-pill" data-cat="cores">Cores &amp; Tela Branca</button>
-            <button type="button" class="filter-pill" data-cat="fonte">Fonte &amp; Liga/Desliga</button>
-            <button type="button" class="filter-pill" data-cat="audio">Áudio, HDMI &amp; Smart</button>
+          <div class="quick-search-launcher">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="homeQuickSearch" placeholder="Buscar defeito agora... (ex: tela preta, imagem duplicada, Samsung, VGH, 5 piscadas)" />
           </div>
-        </div>
 
-        <div class="faults-grid" id="faultsGrid"></div>
-      </section>
-
-      <!-- ====================================================
-           TAB 2: BÔNUS #1 — CALCULADORA DE CUSTOS E LUCROS
-           ==================================================== -->
-      <section class="tab-panel" id="panel-bonus-1" role="tabpanel">
-        <div class="panel-hero-card">
-          <div>
-            <h1>Bônus #1: Calculadora de Custos, Lucros &amp; Orçamentos</h1>
-            <p>
-              Calcule o custo real do reparo (peça + frete + insumos + taxa de maquininha), veja quanto cobrar parcelado sem perder lucro, salve no histórico e copie o orçamento pronto para o WhatsApp.
-            </p>
+          <!-- Atalhos Estilo App -->
+          <div class="app-tiles-grid">
+            <button type="button" class="app-tile" data-jump-tab="diagnostico">
+              <div class="tile-icon blue">📺</div>
+              <div>
+                <h3>Diagnóstico Visual</h3>
+                <p>150+ sintomas organizados por imagem real da tela</p>
+              </div>
+            </button>
+            <button type="button" class="app-tile" data-jump-tab="bonus-1">
+              <div class="tile-icon green">💰</div>
+              <div>
+                <h3>Calculadora de Lucro</h3>
+                <p>Orçamento pronto + cálculo de margem e parcelas</p>
+              </div>
+            </button>
+            <button type="button" class="app-tile" data-jump-tab="bonus-2">
+              <div class="tile-icon purple">🧩</div>
+              <div>
+                <h3>Placas &amp; Siglas</h3>
+                <p>Mapa traseiro clicável + dicionário VGH, VGL, AVDD</p>
+              </div>
+            </button>
+            <button type="button" class="app-tile" data-jump-tab="servico">
+              <div class="tile-icon amber">🔑</div>
+              <div>
+                <h3>Modo Serviço</h3>
+                <p>Códigos secretos e tabela de piscadas de LED</p>
+              </div>
+            </button>
           </div>
-          <span class="stat-chip">🎁 Bônus #1 Completo</span>
-        </div>
 
-        <div class="calc-layout">
+          <!-- Triagem Interativa de 1 Clique -->
+          <div class="triage-card">
+            <div class="triage-header">
+              <div>
+                <h3 style="font-size:1.05rem;font-weight:900;">⚡ Triagem Rápida: O que está acontecendo na TV?</h3>
+                <p style="font-size:0.82rem;color:#64748b;">Toque no sintoma mais parecido para filtrar automaticamente:</p>
+              </div>
+            </div>
+            <div class="triage-options">
+              <button type="button" class="triage-btn" data-triage-cat="backlight">
+                <span style="font-size:1.4rem;">⬛</span>
+                <div><strong>Tela preta, escura ou roxa</strong><span>Suspeita: Barras de LED / Driver</span></div>
+              </button>
+              <button type="button" class="triage-btn" data-triage-cat="imagem">
+                <span style="font-size:1.4rem;">👥</span>
+                <div><strong>Imagem duplicada ou tremendo</strong><span>Suspeita: Trilhas CKV / VGH / T-Con</span></div>
+              </button>
+              <button type="button" class="triage-btn" data-triage-cat="linhas">
+                <span style="font-size:1.4rem;">📊</span>
+                <div><strong>Linhas, faixas ou cortina</strong><span>Suspeita: Flat COF / V-Con / Cabo</span></div>
+              </button>
+              <button type="button" class="triage-btn" data-triage-cat="cores">
+                <span style="font-size:1.4rem;">🎨</span>
+                <div><strong>Tela branca, negativa ou invertida</strong><span>Suspeita: Fusível F1 / Gama / LVDS</span></div>
+              </button>
+              <button type="button" class="triage-btn" data-triage-cat="fonte">
+                <span style="font-size:1.4rem;">🔌</span>
+                <div><strong>Não liga, estala ou reinicia no logo</strong><span>Suspeita: Fonte / eMMC / Curto painel</span></div>
+              </button>
+              <button type="button" class="triage-btn" data-triage-cat="audio">
+                <span style="font-size:1.4rem;">🔊</span>
+                <div><strong>Sem som, sem HDMI ou sem Wi-Fi</strong><span>Suspeita: Main Board / ESD / Módulo</span></div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             SCREEN 1: DIAGNÓSTICO VISUAL (CATÁLOGO COMPLETO)
+             ================================================ -->
+        <section class="app-screen" id="panel-diagnostico">
+          <div class="controls-bar">
+            <div class="search-row">
+              <div class="search-input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input
+                  type="text"
+                  id="faultSearchInput"
+                  class="search-input"
+                  placeholder="Buscar por sintoma, código, placa ou marca... (ex: CKV, VGH, Samsung, LED)"
+                />
+              </div>
+              <select id="faultBrandFilter" class="brand-select" aria-label="Filtrar por marca">
+                <option value="todas">Todas as Marcas</option>
+                <option value="samsung">Samsung</option>
+                <option value="lg">LG</option>
+                <option value="tcl">TCL / Semp</option>
+                <option value="philco">Philco / AOC</option>
+                <option value="sony">Sony / Philips</option>
+              </select>
+              <span style="font-size:0.82rem;font-weight:700;color:#64748b;" id="resultsCountLabel"></span>
+            </div>
+
+            <div class="filter-pills" id="faultCategoryPills">
+              <button type="button" class="filter-pill active" data-cat="todos">Todos</button>
+              <button type="button" class="filter-pill" data-cat="backlight">Tela Preta &amp; LED</button>
+              <button type="button" class="filter-pill" data-cat="linhas">Linhas &amp; Faixas</button>
+              <button type="button" class="filter-pill" data-cat="imagem">Duplicada / Tremendo</button>
+              <button type="button" class="filter-pill" data-cat="cores">Cores &amp; Branca</button>
+              <button type="button" class="filter-pill" data-cat="fonte">Fonte &amp; Liga/Desliga</button>
+              <button type="button" class="filter-pill" data-cat="audio">Áudio, HDMI &amp; Smart</button>
+            </div>
+          </div>
+
+          <div class="faults-grid" id="faultsGrid"></div>
+        </section>
+
+        <!-- ================================================
+             SCREEN 2: SALVOS NA BANCADA (FAVORITOS)
+             ================================================ -->
+        <section class="app-screen" id="panel-favoritos">
+          <div class="card-box" style="margin-bottom:18px;">
+            <h3 style="font-size:1.1rem;font-weight:900;margin-bottom:4px;">⭐ Defeitos Salvos na Bancada</h3>
+            <p style="font-size:0.86rem;color:#64748b;">Toque na estrela ⭐ de qualquer diagnóstico para fixá-lo aqui e acessar em 1 segundo durante o reparo.</p>
+          </div>
+          <div class="faults-grid" id="favoritesGrid"></div>
+        </section>
+
+        <!-- ================================================
+             SCREEN 3: BÔNUS #1 — CALCULADORA DE LUCROS
+             ================================================ -->
+        <section class="app-screen" id="panel-bonus-1">
+          <div class="calc-layout">
+            <div class="card-box">
+              <h3 style="font-size:1rem;font-weight:800;margin-bottom:10px;">Modelos Rápidos de Bancada</h3>
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-preset="led43">💡 Kit LED 43&quot;</button>
+                <button type="button" class="preset-btn" data-preset="led55">💡 Kit LED 55&quot; 4K</button>
+                <button type="button" class="preset-btn" data-preset="tcon">🧩 T-Con / CKV</button>
+                <button type="button" class="preset-btn" data-preset="main">🔌 Placa Principal</button>
+                <button type="button" class="preset-btn" data-preset="fonte">⚡ Placa Fonte</button>
+                <button type="button" class="preset-btn" data-preset="emmc">💾 Regravação eMMC</button>
+              </div>
+
+              <div class="form-grid">
+                <div class="field-group full">
+                  <label for="calcServiceName">Descrição do Serviço / Modelo da TV</label>
+                  <input type="text" id="calcServiceName" value="Troca completa do kit de barras de LED — Smart TV 43&quot;" />
+                </div>
+                <div class="field-group">
+                  <label for="calcParts">Custo das Peças (R$)</label>
+                  <input type="number" id="calcParts" min="0" step="1" value="145" />
+                </div>
+                <div class="field-group">
+                  <label for="calcShipping">Frete / Deslocamento (R$)</label>
+                  <input type="number" id="calcShipping" min="0" step="1" value="25" />
+                </div>
+                <div class="field-group">
+                  <label for="calcSupplies">Insumos (fita Kapton, solda) (R$)</label>
+                  <input type="number" id="calcSupplies" min="0" step="1" value="15" />
+                </div>
+                <div class="field-group">
+                  <label for="calcFee">Taxa Maquininha / Imposto (%)</label>
+                  <input type="number" id="calcFee" min="0" max="50" step="0.5" value="4.5" />
+                </div>
+                <div class="field-group">
+                  <label for="calcHours">Tempo na Bancada (horas)</label>
+                  <input type="number" id="calcHours" min="0.5" step="0.5" value="2" />
+                </div>
+                <div class="field-group">
+                  <label for="calcPrice">Preço à Vista / PIX (R$)</label>
+                  <input type="number" id="calcPrice" min="0" step="5" value="450" />
+                </div>
+              </div>
+
+              <div class="saved-quotes-list">
+                <h4 style="font-size:0.84rem;font-weight:800;color:#475569;margin-top:8px;">Histórico de Orçamentos Salvos</h4>
+                <div id="savedQuotesList"></div>
+              </div>
+            </div>
+
+            <div class="card-box">
+              <h3 style="font-size:1rem;font-weight:800;margin-bottom:14px;">Resultado Financeiro</h3>
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <div class="kpi-label">Custo Total Real</div>
+                  <div class="kpi-value" id="kpiTotalCost">R$ 0,00</div>
+                </div>
+                <div class="kpi-card highlight">
+                  <div class="kpi-label">Lucro Líquido</div>
+                  <div class="kpi-value" id="kpiNetProfit">R$ 0,00</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Ganho por Hora</div>
+                  <div class="kpi-value" id="kpiHourly">R$ 0,00</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Mínimo (50% margem)</div>
+                  <div class="kpi-value" id="kpiSuggested">R$ 0,00</div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:800;">
+                  <span>Margem Líquida</span>
+                  <span id="kpiMarginLabel" style="color:#16a34a;">0%</span>
+                </div>
+                <div class="margin-bar-track">
+                  <div class="margin-bar-fill" id="kpiMarginBar" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="installments-strip" id="installmentsStrip"></div>
+
+              <h4 style="font-size:0.82rem;font-weight:800;margin-bottom:8px;color:#475569;">Orçamento Pronto para WhatsApp</h4>
+              <div class="quote-preview-box" id="quotePreviewBox"></div>
+              <div class="btn-row-2">
+                <button type="button" class="primary-action-btn" id="copyQuoteBtn">📋 Copiar Orçamento</button>
+                <button type="button" class="secondary-action-btn" id="saveQuoteBtn">💾 Salvar Histórico</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             SCREEN 4: BÔNUS #2 — PLACAS & DICIONÁRIO DE SIGLAS
+             ================================================ -->
+        <section class="app-screen" id="panel-bonus-2">
+          <div class="tv-map-layout">
+            <div class="tv-blueprint-card">
+              <h3 style="font-size:1rem;font-weight:800;margin-bottom:4px;">Mapa Traseiro Interativo</h3>
+              <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:12px;">Toque em qualquer bloco para abrir a ficha técnica:</p>
+              <svg viewBox="0 0 500 320" width="100%" style="background:#020617;border-radius:12px;border:1px solid #334155;">
+                <rect x="20" y="16" width="460" height="270" rx="12" fill="#0f172a" stroke="#475569" stroke-width="2" />
+                <g class="tv-zone" data-comp="backlight">
+                  <rect x="42" y="34" width="416" height="210" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.6" />
+                  <circle cx="95" cy="70" r="6" fill="#fbbf24" /><circle cx="175" cy="70" r="6" fill="#fbbf24" /><circle cx="255" cy="70" r="6" fill="#fbbf24" /><circle cx="335" cy="70" r="6" fill="#fbbf24" /><circle cx="405" cy="70" r="6" fill="#fbbf24" />
+                  <circle cx="95" cy="120" r="6" fill="#fbbf24" /><circle cx="175" cy="120" r="6" fill="#fbbf24" /><circle cx="255" cy="120" r="6" fill="#fbbf24" /><circle cx="335" cy="120" r="6" fill="#fbbf24" /><circle cx="405" cy="120" r="6" fill="#fbbf24" />
+                  <text x="54" y="52" fill="#fde68a" font-size="11" font-weight="800">BARRAS DE LED (BACKLIGHT)</text>
+                </g>
+                <g class="tv-zone" data-comp="fonte">
+                  <rect x="58" y="88" width="140" height="110" rx="8" fill="#7c2d12" stroke="#fb923c" stroke-width="2" />
+                  <circle cx="94" cy="126" r="14" fill="#ea580c" /><rect x="122" y="106" width="54" height="38" rx="4" fill="#c2410c" />
+                  <text x="72" y="184" fill="#fed7aa" font-size="11" font-weight="800">PLACA FONTE</text>
+                </g>
+                <g class="tv-zone" data-comp="main">
+                  <rect x="298" y="88" width="142" height="110" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
+                  <rect x="342" y="114" width="44" height="44" rx="4" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5" />
+                  <text x="308" y="184" fill="#dbeafe" font-size="11" font-weight="800">PLACA PRINCIPAL</text>
+                </g>
+                <g class="tv-zone" data-comp="wifi">
+                  <rect x="392" y="210" width="60" height="28" rx="5" fill="#0f766e" stroke="#5eead4" stroke-width="1.5" />
+                  <text x="401" y="228" fill="#ccfbf1" font-size="9" font-weight="800">WI-FI/IR</text>
+                </g>
+                <g class="tv-zone" data-comp="lvds">
+                  <path d="M298 158 L268 158 L268 205" stroke="#34d399" stroke-width="8" fill="none" stroke-linecap="round" />
+                  <rect x="220" y="142" width="76" height="16" rx="4" fill="#065f46" />
+                  <text x="225" y="153" fill="#a7f3d0" font-size="9" font-weight="800">CABO LVDS</text>
+                </g>
+                <g class="tv-zone" data-comp="tcon">
+                  <rect x="195" y="204" width="110" height="42" rx="6" fill="#047857" stroke="#34d399" stroke-width="2" />
+                  <text x="215" y="229" fill="#d1fae5" font-size="11" font-weight="800">PLACA T-CON</text>
+                </g>
+                <g class="tv-zone" data-comp="vcon">
+                  <rect x="75" y="256" width="350" height="22" rx="4" fill="#6d28d9" stroke="#c4b5fd" stroke-width="1.6" />
+                  <text x="155" y="271" fill="#ede9fe" font-size="10" font-weight="800">RÉGUA V-CON + FLATS COF DO DISPLAY</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="card-box">
+              <span class="cat-badge">Módulo Selecionado</span>
+              <h3 style="font-size:1.2rem;font-weight:900;margin:8px 0;" id="focusCompTitle">Clique em qualquer placa</h3>
+              <p style="font-size:0.9rem;color:#475569;margin-bottom:12px;" id="focusCompDesc"></p>
+              <div id="focusCompDetails"></div>
+            </div>
+          </div>
+
+          <div class="components-grid" id="componentsGrid"></div>
+
+          <div class="card-box" style="margin-top:20px;">
+            <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:4px;">📖 Dicionário Rápido de Siglas na Placa</h3>
+            <p style="font-size:0.84rem;color:#64748b;">Significado de cada ponto de teste antes de encostar a ponteira do multímetro:</p>
+            <div class="glossary-grid" id="glossaryGrid"></div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             SCREEN 5: BÔNUS #3 — FORNECEDORES & GUIA DE LEDS
+             ================================================ -->
+        <section class="app-screen" id="panel-bonus-3">
+          <div class="controls-bar">
+            <div class="filter-pills" id="supplierCategoryPills">
+              <button type="button" class="filter-pill active" data-scat="todos">Todas</button>
+              <button type="button" class="filter-pill" data-scat="led">Barras de LED</button>
+              <button type="button" class="filter-pill" data-scat="placas">Placas Testadas</button>
+              <button type="button" class="filter-pill" data-scat="ferramentas">Ferramentas</button>
+              <button type="button" class="filter-pill" data-scat="insumos">Insumos &amp; CIs</button>
+            </div>
+          </div>
+
+          <div class="suppliers-grid" id="suppliersGrid"></div>
+
+          <div class="card-box" style="margin-bottom:20px;">
+            <h3 style="font-size:1.02rem;font-weight:900;margin-bottom:8px;">💡 Guia Rápido: LED 3V vs LED 6V e Redução de Corrente</h3>
+            <div class="glossary-grid">
+              <div class="glossary-card">
+                <div class="glossary-sigla">Como identificar LED 3V vs 6V</div>
+                <p style="font-size:0.82rem;color:#475569;">Com testador de LEDs: se acender forte com ~2.8V–3.2V é LED de 3V. Se precisar de ~5.6V–6.4V para acender, é LED de 6V.</p>
+              </div>
+              <div class="glossary-card">
+                <div class="glossary-sigla">Alumínio vs Fibra de Vidro</div>
+                <p style="font-size:0.82rem;color:#475569;">Prefira kits com base em <strong>alumínio</strong> e fita térmica 3M: dissipam até 40% mais calor e evitam retorno.</p>
+              </div>
+              <div class="glossary-card">
+                <div class="glossary-sigla">Redução de Corrente</div>
+                <p style="font-size:0.82rem;color:#475569;">Baixe o Backlight no menu para 75% ou ajuste o resistor <em>ISEN / R-Sense</em> no driver LED em ~15%.</p>
+              </div>
+            </div>
+          </div>
+
           <div class="card-box">
-            <h3 style="font-size:1rem;font-weight:800;margin-bottom:10px;">Modelos Rápidos de Bancada</h3>
-            <div class="preset-row">
-              <button type="button" class="preset-btn" data-preset="led43">💡 Kit LED 43&quot;</button>
-              <button type="button" class="preset-btn" data-preset="led55">💡 Kit LED 55&quot; 4K</button>
-              <button type="button" class="preset-btn" data-preset="tcon">🧩 Reparo T-Con / CKV</button>
-              <button type="button" class="preset-btn" data-preset="main">🔌 Placa Principal</button>
-              <button type="button" class="preset-btn" data-preset="fonte">⚡ Placa Fonte</button>
-              <button type="button" class="preset-btn" data-preset="emmc">💾 Regravação eMMC</button>
-            </div>
-
-            <div class="form-grid">
-              <div class="field-group full">
-                <label for="calcServiceName">Descrição do Serviço / Modelo da TV</label>
-                <input type="text" id="calcServiceName" value="Troca completa do kit de barras de LED — Smart TV 43&quot;" />
-              </div>
-
-              <div class="field-group">
-                <label for="calcParts">Custo das Peças (R$)</label>
-                <input type="number" id="calcParts" min="0" step="1" value="145" />
-              </div>
-
-              <div class="field-group">
-                <label for="calcShipping">Frete / Deslocamento (R$)</label>
-                <input type="number" id="calcShipping" min="0" step="1" value="25" />
-              </div>
-
-              <div class="field-group">
-                <label for="calcSupplies">Insumos (fita Kapton, solda, álcool) (R$)</label>
-                <input type="number" id="calcSupplies" min="0" step="1" value="15" />
-              </div>
-
-              <div class="field-group">
-                <label for="calcFee">Taxa Maquininha / Imposto (%)</label>
-                <input type="number" id="calcFee" min="0" max="50" step="0.5" value="4.5" />
-              </div>
-
-              <div class="field-group">
-                <label for="calcHours">Tempo Estimado de Bancada (horas)</label>
-                <input type="number" id="calcHours" min="0.5" step="0.5" value="2" />
-              </div>
-
-              <div class="field-group">
-                <label for="calcPrice">Preço Cobrado à Vista / PIX (R$)</label>
-                <input type="number" id="calcPrice" min="0" step="5" value="450" />
-              </div>
-            </div>
-
-            <div class="saved-quotes-list" id="savedQuotesWrap">
-              <h4 style="font-size:0.86rem;font-weight:800;color:#475569;margin-top:8px;">Histórico de Orçamentos Salvos</h4>
-              <div id="savedQuotesList"></div>
+            <h3 style="font-size:1.02rem;font-weight:900;margin-bottom:10px;">✅ Checklist Anti-Erro Antes de Comprar Peças</h3>
+            <div class="steps-checklist" id="buyingChecklist">
+              <label class="step-check-item"><input type="checkbox" /><span><strong>Barras de LED:</strong> Conferir tensão (3V/6V), quantidade de LEDs, comprimento em mm e conector.</span></label>
+              <label class="step-check-item"><input type="checkbox" /><span><strong>Placa Principal / Fonte:</strong> Conferir código serigrafado (<code>BN41 / BN44 / EAX / 715G</code>) E código da tela.</span></label>
+              <label class="step-check-item"><input type="checkbox" /><span><strong>Placa T-Con:</strong> Verificar código do painel LCD (<code>CY-GJ... / LC430...</code>) para evitar imagem solarizada ou invertida.</span></label>
+              <label class="step-check-item"><input type="checkbox" /><span><strong>Garantia &amp; Embalagem:</strong> Preferir vendedores com teste prévio e envio em embalagem antiestática.</span></label>
             </div>
           </div>
+        </section>
 
-          <div class="card-box">
-            <h3 style="font-size:1rem;font-weight:800;margin-bottom:14px;">Resultado Financeiro do Serviço</h3>
-            <div class="kpi-grid">
-              <div class="kpi-card">
-                <div class="kpi-label">Custo Total Real</div>
-                <div class="kpi-value" id="kpiTotalCost">R$ 0,00</div>
-              </div>
-              <div class="kpi-card highlight">
-                <div class="kpi-label">Lucro Líquido</div>
-                <div class="kpi-value" id="kpiNetProfit">R$ 0,00</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">Ganho por Hora</div>
-                <div class="kpi-value" id="kpiHourly">R$ 0,00</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">Mínimo Sugerido (50% margem)</div>
-                <div class="kpi-value" id="kpiSuggested">R$ 0,00</div>
-              </div>
-            </div>
-
-            <div class="margin-bar-wrap">
-              <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:800;">
-                <span>Margem de Lucro Líquida</span>
-                <span id="kpiMarginLabel" style="color:#16a34a;">0%</span>
-              </div>
-              <div class="margin-bar-track">
-                <div class="margin-bar-fill" id="kpiMarginBar" style="width: 0%;"></div>
-              </div>
-            </div>
-
-            <div class="installments-strip" id="installmentsStrip"></div>
-
-            <h4 style="font-size:0.84rem;font-weight:800;margin-bottom:8px;color:#475569;">Orçamento Pronto para WhatsApp</h4>
-            <div class="quote-preview-box" id="quotePreviewBox"></div>
-            <div class="btn-row-2">
-              <button type="button" class="primary-action-btn" id="copyQuoteBtn">📋 Copiar Orçamento</button>
-              <button type="button" class="secondary-action-btn" id="saveQuoteBtn">💾 Salvar no Histórico</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================
-           TAB 3: BÔNUS #2 — GUIA DE COMPONENTES & SIGLAS
-           ==================================================== -->
-      <section class="tab-panel" id="panel-bonus-2" role="tabpanel">
-        <div class="panel-hero-card">
-          <div>
-            <h1>Bônus #2: Guia Visual de Componentes &amp; Dicionário de Siglas</h1>
-            <p>
-              Clique em qualquer módulo no mapa traseiro da Smart TV abaixo para ver códigos de placa, tensões normais de trabalho e sintomas. Abaixo você encontra também o dicionário completo de siglas de T-Con e Fonte.
-            </p>
-          </div>
-          <span class="stat-chip">🎁 Bônus #2 Completo</span>
-        </div>
-
-        <div class="tv-map-layout">
-          <div class="tv-blueprint-card">
-            <h3>Mapa Traseiro Interativo da Smart TV</h3>
-            <p>Clique em um bloco colorido para destacar a ficha técnica:</p>
-            <svg viewBox="0 0 500 320" width="100%" style="background:#020617;border-radius:12px;border:1px solid #334155;">
-              <rect x="20" y="16" width="460" height="270" rx="12" fill="#0f172a" stroke="#475569" stroke-width="2" />
-              <g class="tv-zone" data-comp="backlight">
-                <rect x="42" y="34" width="416" height="210" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.6" />
-                <circle cx="95" cy="70" r="6" fill="#fbbf24" /><circle cx="175" cy="70" r="6" fill="#fbbf24" /><circle cx="255" cy="70" r="6" fill="#fbbf24" /><circle cx="335" cy="70" r="6" fill="#fbbf24" /><circle cx="405" cy="70" r="6" fill="#fbbf24" />
-                <circle cx="95" cy="120" r="6" fill="#fbbf24" /><circle cx="175" cy="120" r="6" fill="#fbbf24" /><circle cx="255" cy="120" r="6" fill="#fbbf24" /><circle cx="335" cy="120" r="6" fill="#fbbf24" /><circle cx="405" cy="120" r="6" fill="#fbbf24" />
-                <text x="54" y="52" fill="#fde68a" font-size="11" font-weight="800">BARRAS DE LED (BACKLIGHT)</text>
-              </g>
-              <g class="tv-zone" data-comp="fonte">
-                <rect x="58" y="88" width="140" height="110" rx="8" fill="#7c2d12" stroke="#fb923c" stroke-width="2" />
-                <circle cx="94" cy="126" r="14" fill="#ea580c" /><rect x="122" y="106" width="54" height="38" rx="4" fill="#c2410c" />
-                <text x="72" y="184" fill="#fed7aa" font-size="11" font-weight="800">PLACA FONTE</text>
-              </g>
-              <g class="tv-zone" data-comp="main">
-                <rect x="298" y="88" width="142" height="110" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
-                <rect x="342" y="114" width="44" height="44" rx="4" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5" />
-                <text x="308" y="184" fill="#dbeafe" font-size="11" font-weight="800">PLACA PRINCIPAL</text>
-              </g>
-              <g class="tv-zone" data-comp="wifi">
-                <rect x="392" y="210" width="60" height="28" rx="5" fill="#0f766e" stroke="#5eead4" stroke-width="1.5" />
-                <text x="401" y="228" fill="#ccfbf1" font-size="9" font-weight="800">WI-FI/IR</text>
-              </g>
-              <g class="tv-zone" data-comp="lvds">
-                <path d="M298 158 L268 158 L268 205" stroke="#34d399" stroke-width="8" fill="none" stroke-linecap="round" />
-                <rect x="220" y="142" width="76" height="16" rx="4" fill="#065f46" />
-                <text x="225" y="153" fill="#a7f3d0" font-size="9" font-weight="800">CABO LVDS</text>
-              </g>
-              <g class="tv-zone" data-comp="tcon">
-                <rect x="195" y="204" width="110" height="42" rx="6" fill="#047857" stroke="#34d399" stroke-width="2" />
-                <text x="215" y="229" fill="#d1fae5" font-size="11" font-weight="800">PLACA T-CON</text>
-              </g>
-              <g class="tv-zone" data-comp="vcon">
-                <rect x="75" y="256" width="350" height="22" rx="4" fill="#6d28d9" stroke="#c4b5fd" stroke-width="1.6" />
-                <text x="155" y="271" fill="#ede9fe" font-size="10" font-weight="800">RÉGUA V-CON + FLATS COF DO DISPLAY</text>
-              </g>
-            </svg>
+        <!-- ================================================
+             SCREEN 6: MODO DE SERVIÇO & BLINK CODES
+             ================================================ -->
+        <section class="app-screen" id="panel-servico">
+          <div class="card-box" style="margin-bottom:20px;overflow-x:auto;">
+            <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:12px;">🔑 Sequências de Acesso ao Modo de Serviço</h3>
+            <table class="service-table">
+              <thead>
+                <tr>
+                  <th>Marca</th>
+                  <th>Sequência no Controle</th>
+                  <th>Principais Ajustes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Samsung</strong></td>
+                  <td>Standby: <code>MUTE → 1 → 8 → 2 → POWER</code></td>
+                  <td>HV Flip (inverter tela), MRT Option (JEIDA/VESA), Factory Reset</td>
+                </tr>
+                <tr>
+                  <td><strong>LG</strong></td>
+                  <td><code>IN-START</code> ou <code>EZ-ADJUST</code> (código <code>0413</code>)</td>
+                  <td>Tool Option (Mirror/Inverter), Diagnóstico HDMI/Wi-Fi</td>
+                </tr>
+                <tr>
+                  <td><strong>TCL / Semp</strong></td>
+                  <td>Contraste → digitar <code>9735</code> ou <code>6425</code></td>
+                  <td>Project ID (compatibilizar painel), Reset NVM</td>
+                </tr>
+                <tr>
+                  <td><strong>Philco / AOC</strong></td>
+                  <td><code>MENU + 1147</code> ou <code>SOURCE + 2580</code></td>
+                  <td>Mirror / TI Mode / Bit LVDS 8-10bit, Reset EEProm</td>
+                </tr>
+                <tr>
+                  <td><strong>Philips</strong></td>
+                  <td>TV ligada: <code>062596 + INFO</code></td>
+                  <td>Option Codes da etiqueta, Display Option, Buffer de Erros</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <div class="card-box" id="componentFocusBox">
-            <span class="cat-badge">Módulo Selecionado</span>
-            <h3 style="font-size:1.25rem;font-weight:900;margin:8px 0;" id="focusCompTitle">Clique em qualquer placa do diagrama</h3>
-            <p style="font-size:0.92rem;color:#475569;margin-bottom:12px;" id="focusCompDesc"></p>
-            <div id="focusCompDetails"></div>
+          <div class="card-box" style="overflow-x:auto;">
+            <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:12px;">🚨 Tabela de Códigos por Piscadas (Standby LED)</h3>
+            <table class="service-table">
+              <thead>
+                <tr>
+                  <th>Marca</th>
+                  <th>Piscadas</th>
+                  <th>Causa Mais Comum</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Sony Bravia</strong></td><td><code>2x</code> ou <code>3x</code></td><td>Falha de alimentação na Placa Fonte (12V/3.3V) ou comunicação Main</td></tr>
+                <tr><td><strong>Sony Bravia</strong></td><td><code>4x</code> ou <code>6x</code></td><td>Proteção do Backlight (Barra de LED aberta ou circuito LD Board)</td></tr>
+                <tr><td><strong>Sony Bravia</strong></td><td><code>5x</code></td><td>Curto ou falta de 12V no Painel / Placa T-Con</td></tr>
+                <tr><td><strong>Samsung</strong></td><td><code>2x</code> em loop</td><td>Curto no painel / T-Con integrada ou proteção do driver de LED</td></tr>
+                <tr><td><strong>Philips</strong></td><td><code>2x</code></td><td>Erro na Placa Principal / Tensão 3.3V ou 1.2V ausente</td></tr>
+              </tbody>
+            </table>
           </div>
-        </div>
-
-        <div class="components-grid" id="componentsGrid"></div>
-
-        <div class="card-box" style="margin-top:24px;">
-          <h3 style="font-size:1.08rem;font-weight:900;margin-bottom:6px;">📖 Dicionário Rápido de Siglas na Placa (T-Con, V-Con e Fonte)</h3>
-          <p style="font-size:0.86rem;color:#64748b;">Entenda o que significa cada ponto de teste impresso na placa antes de encostar a ponteira do multímetro:</p>
-          <div class="glossary-grid" id="glossaryGrid"></div>
-        </div>
-      </section>
-
-      <!-- ====================================================
-           TAB 4: BÔNUS #3 — FORNECEDORES & GUIA DE LEDS
-           ==================================================== -->
-      <section class="tab-panel" id="panel-bonus-3" role="tabpanel">
-        <div class="panel-hero-card">
-          <div>
-            <h1>Bônus #3: Fornecedores Confiáveis, LEDs &amp; Checklist Anti-Erro</h1>
-            <p>
-              Canais organizados por tipo de peça, guia prático para diferenciar barras de LED 3V vs 6V e checklist de conferência antes de fechar qualquer pedido.
-            </p>
-          </div>
-          <span class="stat-chip">🎁 Bônus #3 Completo</span>
-        </div>
-
-        <div class="controls-bar">
-          <div class="filter-pills" id="supplierCategoryPills">
-            <button type="button" class="filter-pill active" data-scat="todos">Todas as Categorias</button>
-            <button type="button" class="filter-pill" data-scat="led">Barras de LED</button>
-            <button type="button" class="filter-pill" data-scat="placas">Placas T-Con / Fonte / Principal</button>
-            <button type="button" class="filter-pill" data-scat="ferramentas">Testadores &amp; Ferramentas</button>
-            <button type="button" class="filter-pill" data-scat="insumos">Insumos, CIs &amp; Memórias</button>
-          </div>
-        </div>
-
-        <div class="suppliers-grid" id="suppliersGrid"></div>
-
-        <div class="card-box" style="margin-bottom:24px;">
-          <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:10px;">💡 Guia Rápido: LED 3V vs LED 6V e Redução de Corrente</h3>
-          <div class="glossary-grid" style="margin-top:8px;">
-            <div class="glossary-card">
-              <div class="glossary-sigla">Como identificar LED 3V vs 6V</div>
-              <p style="font-size:0.83rem;color:#475569;">Use o testador de LEDs ou fonte em 3V com resistor: se acender forte com ~2.8V–3.2V é LED de 3V. Se precisar de ~5.6V–6.4V para acender, é LED de 6V (duplo chip interno).</p>
-            </div>
-            <div class="glossary-card">
-              <div class="glossary-sigla">Alumínio vs Fibra de Vidro</div>
-              <p style="font-size:0.83rem;color:#475569;">Sempre dê preferência a kits com base em <strong>alumínio</strong> e fita térmica dupla-face 3M: dissipam até 40% mais calor e evitam retorno em garantia.</p>
-            </div>
-            <div class="glossary-card">
-              <div class="glossary-sigla">Redução de Corrente (Prevenção)</div>
-              <p style="font-size:0.83rem;color:#475569;">Após trocar o kit, baixe o Backlight no menu da TV para 70%–80% ou aumente em ~15%–20% os resistores de <em>ISEN / R-Sense</em> no driver LED.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-box">
-          <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:12px;">✅ Checklist Anti-Erro Antes de Comprar Peças</h3>
-          <div class="steps-checklist" id="buyingChecklist">
-            <label class="step-check-item"><input type="checkbox" /><span><strong>Barras de LED:</strong> Conferir tensão de cada LED (3V ou 6V), quantidade exata de LEDs por barra, comprimento em milímetros, espaçamento das lentes e posição do conector.</span></label>
-            <label class="step-check-item"><input type="checkbox" /><span><strong>Placa Principal / Fonte:</strong> Conferir o código serigrafado na placa (ex: <code>BN41 / BN44 / EAX / 715G</code>) E o código da etiqueta branca do modelo/versão da tela.</span></label>
-            <label class="step-check-item"><input type="checkbox" /><span><strong>Placa T-Con:</strong> Verificar o código do painel LCD (ex: <code>CY-GJ050...</code> ou <code>LC430...</code>) para evitar imagem invertida ou solarizada.</span></label>
-            <label class="step-check-item"><input type="checkbox" /><span><strong>Garantia &amp; Nota:</strong> Dar preferência a distribuidores com envio rápido, embalagem antiestática e troca ágil caso ocorra avaria no transporte.</span></label>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================
-           TAB 5: MODO DE SERVIÇO & CÓDIGOS DE LED PISCANDO
-           ==================================================== -->
-      <section class="tab-panel" id="panel-servico" role="tabpanel">
-        <div class="panel-hero-card">
-          <div>
-            <h1>Modo de Serviço &amp; Códigos de Piscadas (Blink Codes)</h1>
-            <p>
-              Sequências rápidas para acessar o Menu de Serviço (alterar JEIDA/VESA, Mirror/Flip, Reset de fábrica) e tabela prática de códigos de erro pelo LED de Standby.
-            </p>
-          </div>
-          <span class="stat-chip">🔑 Referência Rápida</span>
-        </div>
-
-        <div class="card-box" style="margin-bottom:24px;overflow-x:auto;">
-          <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:12px;">Sequências de Acesso ao Modo de Serviço</h3>
-          <table class="service-table">
-            <thead>
-              <tr>
-                <th>Marca</th>
-                <th>Sequência no Controle Remoto</th>
-                <th>Principais Ajustes Úteis</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Samsung (IR clássico)</strong></td>
-                <td>Com a TV em Standby: <code>MUTE → 1 → 8 → 2 → POWER</code> (ou <code>INFO → MENU → MUTE → POWER</code>)</td>
-                <td>Option → Type / HV Flip (inverter tela), MRT Option (LVDS JEIDA/VESA), Factory Reset</td>
-              </tr>
-              <tr>
-                <td><strong>LG (WebOS / NetCast)</strong></td>
-                <td>Botão <code>IN-START</code> ou <code>EZ-ADJUST</code> no controle de serviço (código <code>0413</code>)</td>
-                <td>Tool Option (Mirror/Inverter), Área/País, Reset de fábrica, Diagnóstico HDMI/Wi-Fi</td>
-              </tr>
-              <tr>
-                <td><strong>TCL / Semp (Android/Google)</strong></td>
-                <td>Configurações → Imagem → Contraste → digitar <code>9735</code> ou <code>6425</code> (ou <code>Menu + 1147</code>)</td>
-                <td>Project ID (compatibilizar tela após troca de Main), Reset NVM, Teste de Padrões</td>
-              </tr>
-              <tr>
-                <td><strong>Philco / AOC / Multilaser</strong></td>
-                <td><code>MENU + 1147</code> ou <code>SOURCE + 2580</code> ou <code>INPUT + 3195</code></td>
-                <td>Panel Setting (Mirror / TI Mode / Bit LVDS 8-10bit), Reset EEProm</td>
-              </tr>
-              <tr>
-                <td><strong>Philips</strong></td>
-                <td>Com TV ligada: digitar rápido <code>062596 + INFO</code> (ou <code>MENU</code>)</td>
-                <td>Option Codes na etiqueta traseira, Display Option, Buffer de Erros</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="card-box" style="overflow-x:auto;">
-          <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:12px;">Tabela de Códigos de Erro por Piscadas (Standby LED)</h3>
-          <table class="service-table">
-            <thead>
-              <tr>
-                <th>Marca / Padrão</th>
-                <th>Piscadas</th>
-                <th>Causa Mais Comum na Bancada</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Sony Bravia</strong></td>
-                <td><code>2x</code> ou <code>3x</code> vermelho</td>
-                <td>Falha de alimentação na Placa Fonte (12V/3.3V) ou comunicação Main ↔ Fonte</td>
-              </tr>
-              <tr>
-                <td><strong>Sony Bravia</strong></td>
-                <td><code>4x</code> ou <code>6x</code> vermelho</td>
-                <td>Proteção do Backlight (Barra de LED aberta ou circuito LD Board / Inverter)</td>
-              </tr>
-              <tr>
-                <td><strong>Sony Bravia</strong></td>
-                <td><code>5x</code> vermelho</td>
-                <td>Falha de comunicação ou curto no Painel / Placa T-Con (12V ausente na T-Con)</td>
-              </tr>
-              <tr>
-                <td><strong>Samsung (Séries recentes)</strong></td>
-                <td><code>2x</code> piscadas em loop</td>
-                <td>Curto no painel / T-Con integrada ou falha no driver de backlight (teste desconectando o flat da tela)</td>
-              </tr>
-              <tr>
-                <td><strong>Philips</strong></td>
-                <td><code>2x</code> piscadas (Layer 1)</td>
-                <td>Erro na Placa Principal / Processador / Tensão 3.3V ou 1.2V ausente</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+        </section>
+      </main>
     </div>
-  </main>
+  </div>
 
-  <!-- DIAGNOSTIC DETAIL MODAL -->
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR MOBILE (ESTILO APP NATIVO) -->
+  <nav class="mobile-bottom-nav" aria-label="Navegação rápida mobile">
+    <button type="button" class="bottom-nav-btn active" data-tab="inicio">
+      <span class="bnav-ico">🏠</span><span>Início</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="diagnostico">
+      <span class="bnav-ico">📺</span><span>Sintomas</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="bonus-1">
+      <span class="bnav-ico">💰</span><span>Calc</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="bonus-2">
+      <span class="bnav-ico">🧩</span><span>Placas</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="bonus-3">
+      <span class="bnav-ico">📦</span><span>Peças</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="servico">
+      <span class="bnav-ico">🔑</span><span>Serviço</span>
+    </button>
+  </nav>
+
+  <!-- MODAL DETALHE DO DIAGNÓSTICO -->
   <div class="diag-modal-overlay" id="diagModal" role="dialog" aria-modal="true">
     <div class="diag-modal-card">
       <div class="diag-modal-header">
         <div>
           <span class="cat-badge" id="diagModalCat" style="background:rgba(59,130,246,0.22);color:#93c5fd;"></span>
-          <h2 id="diagModalTitle" style="font-size:1.25rem;font-weight:900;margin-top:6px;"></h2>
+          <h2 id="diagModalTitle" style="font-size:1.2rem;font-weight:900;margin-top:6px;"></h2>
         </div>
         <button type="button" class="diag-modal-close" id="diagModalClose" aria-label="Fechar">×</button>
       </div>
       <div class="diag-modal-body" id="diagModalBody"></div>
     </div>
   </div>
+
+  <!-- MODAL DICA INSTALAR APP NO CELULAR -->
+  <div class="diag-modal-overlay" id="installGuideModal" role="dialog" aria-modal="true">
+    <div class="diag-modal-card" style="max-width:460px;">
+      <div class="diag-modal-header">
+        <div>
+          <span class="cat-badge" style="background:rgba(34,197,94,0.22);color:#86efac;">Acesso Rápido</span>
+          <h2 style="font-size:1.15rem;font-weight:900;margin-top:6px;">Adicionar à Tela Inicial do Celular</h2>
+        </div>
+        <button type="button" class="diag-modal-close" id="installGuideClose" aria-label="Fechar">×</button>
+      </div>
+      <div class="diag-modal-body">
+        <p style="font-size:0.9rem;color:#475569;">Você pode fixar o <strong>TV Display Pro</strong> como ícone de aplicativo na tela inicial do seu celular, sem precisar baixar nada na loja:</p>
+        <div class="diag-section-box">
+          <h4>🤖 Android (Google Chrome)</h4>
+          <p style="font-size:0.86rem;color:#475569;">Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito → <strong>&ldquo;Adicionar à tela inicial&rdquo;</strong> ou <strong>&ldquo;Instalar aplicativo&rdquo;</strong>.</p>
+        </div>
+        <div class="diag-section-box">
+          <h4>🍎 iPhone / iPad (Safari)</h4>
+          <p style="font-size:0.86rem;color:#475569;">Toque no ícone de <strong>Compartilhar (⬆️)</strong> na barra inferior → <strong>&ldquo;Adicionar à Tela de Início&rdquo;</strong>.</p>
+        </div>
+        <a href="../index.html" class="secondary-action-btn" style="text-align:center;text-decoration:none;">← Voltar para a Página de Vendas</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-toast" id="appToast"></div>
 
   <script src="app.js"></script>
 </body>

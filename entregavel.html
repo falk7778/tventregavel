@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Display Pro — Entregável Interativo &amp; Bônus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="entregavel.css" />
+</head>
+<body>
+  <!-- APP HEADER -->
+  <header class="app-header">
+    <div class="container">
+      <div class="app-header-top">
+        <div class="brand-wrap">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">TV DISPLAY PRO</div>
+            <div class="brand-sub">Painel Prático de Bancada + 3 Bônus</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="access-badge" id="planStatusBadge">✓ Plano Completo + 3 Bônus</span>
+          <a href="index.html" class="back-btn">← Voltar para a Página</a>
+        </div>
+      </div>
+
+      <nav class="app-tabs-nav" role="tablist" aria-label="Navegação do entregável">
+        <button type="button" class="app-tab-btn active" data-tab="diagnostico" role="tab" aria-selected="true">
+          <span>📺</span> Diagnóstico Visual (150+ Sintomas)
+        </button>
+        <button type="button" class="app-tab-btn" data-tab="bonus-1" role="tab" aria-selected="false">
+          <span class="tab-bonus-pill">BÔNUS 1</span> Calculadora de Lucros
+        </button>
+        <button type="button" class="app-tab-btn" data-tab="bonus-2" role="tab" aria-selected="false">
+          <span class="tab-bonus-pill">BÔNUS 2</span> Guia de Componentes
+        </button>
+        <button type="button" class="app-tab-btn" data-tab="bonus-3" role="tab" aria-selected="false">
+          <span class="tab-bonus-pill">BÔNUS 3</span> Fornecedores &amp; Compras
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="container">
+      <!-- ====================================================
+           TAB 1: DIAGNÓSTICO VISUAL DE DEFEITOS
+           ==================================================== -->
+      <section class="tab-panel active" id="panel-diagnostico" role="tabpanel">
+        <div class="panel-hero-card">
+          <div>
+            <h1>Diagnóstico Visual de Defeitos de Smart TVs</h1>
+            <p>
+              Compare o defeito na tela do cliente com as imagens abaixo e clique no cartão correspondente para abrir as causas prováveis, tensões de referência e o passo a passo prático na bancada.
+            </p>
+          </div>
+          <div class="stats-chip-row">
+            <span class="stat-chip">18 Grupos Visuais</span>
+            <span class="stat-chip">150+ Variações de Modelos</span>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="text"
+              id="faultSearchInput"
+              class="search-input"
+              placeholder="Buscar por sintoma, placa ou marca... (ex: tela preta, linhas, T-Con, Samsung, LED)"
+            />
+          </div>
+
+          <div class="filter-pills" id="faultCategoryPills">
+            <button type="button" class="filter-pill active" data-cat="todos">Todos os Sintomas</button>
+            <button type="button" class="filter-pill" data-cat="backlight">Tela Preta &amp; Backlight</button>
+            <button type="button" class="filter-pill" data-cat="linhas">Linhas &amp; Faixas</button>
+            <button type="button" class="filter-pill" data-cat="imagem">Imagem Duplicada / Tremendo</button>
+            <button type="button" class="filter-pill" data-cat="cores">Cores &amp; Tela Branca</button>
+            <button type="button" class="filter-pill" data-cat="fonte">Fonte &amp; Liga/Desliga</button>
+            <button type="button" class="filter-pill" data-cat="audio">Áudio &amp; Sinais</button>
+          </div>
+        </div>
+
+        <div class="faults-grid" id="faultsGrid">
+          <!-- Populated by entregavel.js -->
+        </div>
+      </section>
+
+      <!-- ====================================================
+           TAB 2: BÔNUS #1 — CALCULADORA DE CUSTOS E LUCROS
+           ==================================================== -->
+      <section class="tab-panel" id="panel-bonus-1" role="tabpanel">
+        <div class="panel-hero-card">
+          <div>
+            <h1>Bônus #1: Calculadora de Custos, Lucros e Orçamento</h1>
+            <p>
+              Calcule o custo real do reparo (peça + frete + insumos + taxa de pagamento), enxergue seu lucro líquido na hora e copie o orçamento pronto para enviar ao cliente no WhatsApp.
+            </p>
+          </div>
+          <span class="stat-chip">🎁 Bônus Exclusivo</span>
+        </div>
+
+        <div class="calc-layout">
+          <div class="card-box">
+            <h3 style="font-size:1rem;font-weight:800;margin-bottom:10px;">Modelos Rápidos de Bancada</h3>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" data-preset="led">💡 Troca Kit Barras LED</button>
+              <button type="button" class="preset-btn" data-preset="tcon">🧩 Reparo T-Con / Isolamento</button>
+              <button type="button" class="preset-btn" data-preset="main">🔌 Troca Placa Principal</button>
+              <button type="button" class="preset-btn" data-preset="fonte">⚡ Reparo Placa Fonte</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field-group full">
+                <label for="calcServiceName">Descrição do Serviço / Modelo da TV</label>
+                <input type="text" id="calcServiceName" value="Troca completa do kit de barras de LED — Smart TV 43&quot;" />
+              </div>
+
+              <div class="field-group">
+                <label for="calcParts">Custo das Peças (R$)</label>
+                <input type="number" id="calcParts" min="0" step="1" value="145" />
+              </div>
+
+              <div class="field-group">
+                <label for="calcShipping">Frete / Deslocamento (R$)</label>
+                <input type="number" id="calcShipping" min="0" step="1" value="25" />
+              </div>
+
+              <div class="field-group">
+                <label for="calcSupplies">Insumos (solda, fita Kapton, limpa contato) (R$)</label>
+                <input type="number" id="calcSupplies" min="0" step="1" value="15" />
+              </div>
+
+              <div class="field-group">
+                <label for="calcFee">Taxa Maquininha / Imposto (%)</label>
+                <input type="number" id="calcFee" min="0" max="50" step="0.5" value="4.5" />
+              </div>
+
+              <div class="field-group">
+                <label for="calcHours">Tempo Estimado de Bancada (horas)</label>
+                <input type="number" id="calcHours" min="0.5" step="0.5" value="2" />
+              </div>
+
+              <div class="field-group">
+                <label for="calcPrice">Preço Cobrado ao Cliente (R$)</label>
+                <input type="number" id="calcPrice" min="0" step="5" value="450" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h3 style="font-size:1rem;font-weight:800;margin-bottom:14px;">Resultado Financeiro do Serviço</h3>
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Custo Total Real</div>
+                <div class="kpi-value" id="kpiTotalCost">R$ 0,00</div>
+              </div>
+              <div class="kpi-card highlight">
+                <div class="kpi-label">Lucro Líquido</div>
+                <div class="kpi-value" id="kpiNetProfit">R$ 0,00</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Ganho por Hora</div>
+                <div class="kpi-value" id="kpiHourly">R$ 0,00</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Mínimo Sugerido (50% margem)</div>
+                <div class="kpi-value" id="kpiSuggested">R$ 0,00</div>
+              </div>
+            </div>
+
+            <div class="margin-bar-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:800;">
+                <span>Margem de Lucro Líquida</span>
+                <span id="kpiMarginLabel" style="color:#16a34a;">0%</span>
+              </div>
+              <div class="margin-bar-track">
+                <div class="margin-bar-fill" id="kpiMarginBar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <h4 style="font-size:0.84rem;font-weight:800;margin-bottom:8px;color:#475569;">Orçamento Pronto para WhatsApp</h4>
+            <div class="quote-preview-box" id="quotePreviewBox"></div>
+            <button type="button" class="primary-action-btn" id="copyQuoteBtn">
+              📋 Copiar Orçamento para WhatsApp
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           TAB 3: BÔNUS #2 — GUIA DE COMPONENTES DE SMART TVS
+           ==================================================== -->
+      <section class="tab-panel" id="panel-bonus-2" role="tabpanel">
+        <div class="panel-hero-card">
+          <div>
+            <h1>Bônus #2: Guia Visual de Identificação de Componentes</h1>
+            <p>
+              Clique em qualquer área do mapa traseiro da Smart TV abaixo para identificar o módulo, suas tensões normais de trabalho, códigos de placa e sintomas quando apresenta defeito.
+            </p>
+          </div>
+          <span class="stat-chip">🎁 Mapa Interativo</span>
+        </div>
+
+        <div class="tv-map-layout">
+          <div class="tv-blueprint-card">
+            <h3>Mapa Traseiro Interativo da Smart TV</h3>
+            <p>Clique em um bloco colorido para destacar a ficha técnica do componente:</p>
+            <svg viewBox="0 0 500 320" width="100%" style="background:#020617;border-radius:12px;border:1px solid #334155;">
+              <!-- Chassis -->
+              <rect x="20" y="16" width="460" height="270" rx="12" fill="#0f172a" stroke="#475569" stroke-width="2" />
+              <!-- LED Backlight Layer -->
+              <g class="tv-zone" data-comp="backlight">
+                <rect x="42" y="34" width="416" height="210" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.6" />
+                <circle cx="95" cy="70" r="6" fill="#fbbf24" /><circle cx="175" cy="70" r="6" fill="#fbbf24" /><circle cx="255" cy="70" r="6" fill="#fbbf24" /><circle cx="335" cy="70" r="6" fill="#fbbf24" /><circle cx="405" cy="70" r="6" fill="#fbbf24" />
+                <circle cx="95" cy="120" r="6" fill="#fbbf24" /><circle cx="175" cy="120" r="6" fill="#fbbf24" /><circle cx="255" cy="120" r="6" fill="#fbbf24" /><circle cx="335" cy="120" r="6" fill="#fbbf24" /><circle cx="405" cy="120" r="6" fill="#fbbf24" />
+                <text x="54" y="52" fill="#fde68a" font-size="11" font-weight="800">BARRAS DE LED (BACKLIGHT)</text>
+              </g>
+              <!-- Placa Fonte -->
+              <g class="tv-zone" data-comp="fonte">
+                <rect x="58" y="88" width="140" height="110" rx="8" fill="#7c2d12" stroke="#fb923c" stroke-width="2" />
+                <circle cx="94" cy="126" r="14" fill="#ea580c" /><rect x="122" y="106" width="54" height="38" rx="4" fill="#c2410c" />
+                <text x="72" y="184" fill="#fed7aa" font-size="11" font-weight="800">PLACA FONTE</text>
+              </g>
+              <!-- Placa Principal -->
+              <g class="tv-zone" data-comp="main">
+                <rect x="298" y="88" width="142" height="110" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
+                <rect x="342" y="114" width="44" height="44" rx="4" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5" />
+                <text x="308" y="184" fill="#dbeafe" font-size="11" font-weight="800">PLACA PRINCIPAL</text>
+              </g>
+              <!-- Cabo LVDS -->
+              <g class="tv-zone" data-comp="lvds">
+                <path d="M298 158 L268 158 L268 205" stroke="#34d399" stroke-width="8" fill="none" stroke-linecap="round" />
+                <rect x="220" y="142" width="76" height="16" rx="4" fill="#065f46" />
+                <text x="225" y="153" fill="#a7f3d0" font-size="9" font-weight="800">CABO LVDS</text>
+              </g>
+              <!-- Placa T-Con -->
+              <g class="tv-zone" data-comp="tcon">
+                <rect x="195" y="204" width="110" height="42" rx="6" fill="#047857" stroke="#34d399" stroke-width="2" />
+                <text x="215" y="229" fill="#d1fae5" font-size="11" font-weight="800">PLACA T-CON</text>
+              </g>
+              <!-- Régua V-Con / COF -->
+              <g class="tv-zone" data-comp="vcon">
+                <rect x="75" y="256" width="350" height="22" rx="4" fill="#6d28d9" stroke="#c4b5fd" stroke-width="1.6" />
+                <text x="155" y="271" fill="#ede9fe" font-size="10" font-weight="800">RÉGUA V-CON + FLATS COF DO DISPLAY</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="card-box" id="componentFocusBox">
+            <span class="cat-badge">Selecione um módulo no mapa</span>
+            <h3 style="font-size:1.25rem;font-weight:900;margin:8px 0;" id="focusCompTitle">Clique em qualquer placa do diagrama ao lado</h3>
+            <p style="font-size:0.92rem;color:#475569;margin-bottom:12px;" id="focusCompDesc">
+              Você verá imediatamente o código típico na etiqueta, tensões normais de bancada, sintomas clássicos de falha e cuidados essenciais de segurança.
+            </p>
+            <div id="focusCompDetails"></div>
+          </div>
+        </div>
+
+        <div class="components-grid" id="componentsGrid">
+          <!-- Populated by entregavel.js -->
+        </div>
+      </section>
+
+      <!-- ====================================================
+           TAB 4: BÔNUS #3 — LISTA DE FORNECEDORES & CHECKLIST
+           ==================================================== -->
+      <section class="tab-panel" id="panel-bonus-3" role="tabpanel">
+        <div class="panel-hero-card">
+          <div>
+            <h1>Bônus #3: Fornecedores Confiáveis &amp; Checklist Anti-Erro</h1>
+            <p>
+              Encontre canais de compra organizados por tipo de peça e confira o passo a passo de conferência de códigos antes de fechar qualquer pedido.
+            </p>
+          </div>
+          <span class="stat-chip">🎁 Guia de Compras</span>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-pills" id="supplierCategoryPills">
+            <button type="button" class="filter-pill active" data-scat="todos">Todas as Categorias</button>
+            <button type="button" class="filter-pill" data-scat="led">Barras de LED</button>
+            <button type="button" class="filter-pill" data-scat="placas">Placas T-Con / Fonte / Principal</button>
+            <button type="button" class="filter-pill" data-scat="ferramentas">Testadores &amp; Ferramentas</button>
+            <button type="button" class="filter-pill" data-scat="insumos">Insumos &amp; Fitas</button>
+          </div>
+        </div>
+
+        <div class="suppliers-grid" id="suppliersGrid">
+          <!-- Populated by entregavel.js -->
+        </div>
+
+        <div class="card-box">
+          <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:12px;">✅ Checklist Anti-Erro Antes de Comprar Peças</h3>
+          <div class="steps-checklist" id="buyingChecklist">
+            <label class="step-check-item"><input type="checkbox" /><span><strong>Barras de LED:</strong> Conferir tensão de cada LED (3V ou 6V), quantidade exata de LEDs por barra, comprimento em milímetros e formato do conector antes de pedir.</span></label>
+            <label class="step-check-item"><input type="checkbox" /><span><strong>Placa Principal / Fonte:</strong> Conferir o código serigrafado na placa (ex: <code>BN41 / BN44 / EAX / 715G</code>) E o código da etiqueta branca do modelo/versão da tela.</span></label>
+            <label class="step-check-item"><input type="checkbox" /><span><strong>Placa T-Con:</strong> Verificar se a versão da tela (Display Panel Code, ex: <code>CY-GJ050...</code> ou <code>LC430...</code>) é compatível para evitar imagem invertida ou solarizada.</span></label>
+            <label class="step-check-item"><input type="checkbox" /><span><strong>Garantia &amp; Nota:</strong> Dar preferência a distribuidores com envio rápido e política clara de troca caso a placa venha com avaria de transporte.</span></label>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- DIAGNOSTIC DETAIL MODAL -->
+  <div class="diag-modal-overlay" id="diagModal" role="dialog" aria-modal="true">
+    <div class="diag-modal-card">
+      <div class="diag-modal-header">
+        <div>
+          <span class="cat-badge" id="diagModalCat" style="background:rgba(59,130,246,0.22);color:#93c5fd;"></span>
+          <h2 id="diagModalTitle" style="font-size:1.25rem;font-weight:900;margin-top:6px;"></h2>
+        </div>
+        <button type="button" class="diag-modal-close" id="diagModalClose" aria-label="Fechar">×</button>
+      </div>
+      <div class="diag-modal-body" id="diagModalBody"></div>
+    </div>
+  </div>
+
+  <script src="entregavel.js"></script>
+</body>
+</html>
